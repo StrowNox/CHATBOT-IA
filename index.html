@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🤖 ChatBot Futbolero Inteligente</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-principal: #1e90ff;
+            --color-secundario: #0056b3;
+            --color-fondo-app: #f0f4f8;
+            --color-fondo-chat: #ffffff;
+            --color-usuario: #dcf8c6;
+            --color-bot: #e8e8e8;
+            --sombra-caja: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: var(--color-fondo-app);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        #chat-container {
+            width: 100%;
+            max-width: 450px;
+            height: 80vh;
+            max-height: 750px;
+            background: var(--color-fondo-chat);
+            border-radius: 16px;
+            box-shadow: var(--sombra-caja);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        #chat-header {
+            background: linear-gradient(90deg, var(--color-principal), var(--color-secundario));
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 1.3em;
+            letter-spacing: 1px;
+        }
+
+        #chat-log {
+            flex-grow: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            background: #f7f9fb;
+        }
+
+        .message {
+            max-width: 75%;
+            padding: 12px 18px;
+            border-radius: 20px;
+            line-height: 1.5;
+            word-wrap: break-word;
+            position: relative;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .user-message {
+            align-self: flex-end;
+            background-color: var(--color-usuario);
+            color: #333;
+            border-bottom-right-radius: 5px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        }
+
+        .bot-message {
+            align-self: flex-start;
+            background-color: var(--color-bot);
+            color: #333;
+            border-bottom-left-radius: 5px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        }
+
+        #chat-input-container {
+            display: flex;
+            padding: 15px 20px;
+            border-top: 1px solid #ddd;
+            background-color: #fff;
+        }
+
+        #user-input {
+            flex-grow: 1;
+            padding: 12px 16px;
+            border: 1px solid #ccc;
+            border-radius: 25px;
+            margin-right: 12px;
+            font-size: 1em;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        #user-input:focus {
+            border-color: var(--color-principal);
+            box-shadow: 0 0 8px rgba(30,144,255,0.3);
+        }
+
+        #send-button {
+            background: var(--color-principal);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        #send-button:hover {
+            background: var(--color-secundario);
+            transform: scale(1.05);
+        }
+
+        #send-button:active {
+            transform: scale(0.98);
+        }
+
+        .typing-indicator {
+            align-self: flex-start;
+            padding: 10px 15px;
+            margin-bottom: 10px;
+            max-width: 70%;
+            background-color: var(--color-bot);
+            border-radius: 20px;
+            font-style: italic;
+            opacity: 0.7;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<div id="chat-container">
+    <div id="chat-header">
+        ⚽ ChatBot Futbolero Inteligente
+    </div>
+    <div id="chat-log">
+        <div class="message bot-message">
+            ¡Hola! Soy tu asistente futbolero. Puedo hablar sobre <b>jugadores, tácticas, ligas o historia del fútbol</b>.  
+            Pregúntame lo que quieras.
+        </div>
+    </div>
+    <div id="chat-input-container">
+        <input type="text" id="user-input" placeholder="Escribe tu mensaje..." autofocus>
+        <button id="send-button">Enviar</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
